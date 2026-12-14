@@ -1,0 +1,15 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# personal tooling installed in this folder, not part of the app
+.agents/
+.claude/
+skills-lock.json
+
+# logs and editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
