@@ -4,6 +4,16 @@ A free, offline whiteboard for drawing diagrams live while you present. Boxes, c
 
 It runs entirely on your own computer. There is no account, no subscription and no internet connection needed once it is set up.
 
+## Screenshots
+
+A sample system diagram in dark mode (the default):
+
+![Sample diagram in dark mode](docs/dark.png)
+
+The same board in light mode, for bright rooms and printed slides:
+
+![Sample diagram in light mode](docs/light.png)
+
 ## What it does
 
 - **Shapes:** rectangle, rounded rectangle, ellipse and diamond. Drag to draw, or click once for a default size. Resize handles, snapping guides, align and distribute, group, and layering.
