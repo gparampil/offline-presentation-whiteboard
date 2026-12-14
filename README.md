@@ -6,13 +6,13 @@ It runs entirely on your own computer. There is no account, no subscription and 
 
 ## Screenshots
 
-A sample system diagram in dark mode (the default):
+An order-flow diagram in dark mode (the default), with shapes, labelled arrows of different styles, and a free-text note:
 
-![Sample diagram in dark mode](docs/dark.png)
+![Order-flow diagram in dark mode](docs/dark.png)
 
 The same board in light mode, for bright rooms and printed slides:
 
-![Sample diagram in light mode](docs/light.png)
+![Order-flow diagram in light mode](docs/light.png)
 
 ## What it does
 
