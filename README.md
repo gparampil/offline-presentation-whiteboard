@@ -49,6 +49,16 @@ This starts a small local server on port 4173 and opens the app in its own windo
 
 For development with live reload, run `npm run dev` and open http://localhost:5173. Boards are stored per address, so boards made on one address don't appear on the other unless you use the same save folder in both.
 
+## Development checks
+
+```bash
+npm run typecheck   # TypeScript, no emit
+npm test            # unit tests (Vitest)
+npm run build       # typecheck and production build
+```
+
+GitHub Actions runs the same three checks on every push and pull request to `main`.
+
 ## Shortcuts
 
 | Key | Action |
