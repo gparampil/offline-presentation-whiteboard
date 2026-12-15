@@ -1,5 +1,7 @@
 # Offline Presentation Whiteboard
 
+[![CI](https://github.com/gparampil/offline-presentation-whiteboard/actions/workflows/ci.yml/badge.svg)](https://github.com/gparampil/offline-presentation-whiteboard/actions/workflows/ci.yml)
+
 A free, offline whiteboard for drawing diagrams live while you present. Boxes, circles, diamonds, text and arrows that route themselves between shapes, all in a clean interface built for use on a projector or in a screen share.
 
 It runs entirely on your own computer. There is no account, no subscription and no internet connection needed once it is set up.
