@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Presentation Whiteboard</title>
+<meta name="description" content="A free, offline whiteboard for drawing diagrams live while you present.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1d1f23;
+    --muted: #5b616b;
+    --accent: #2b6cb0;
+    --accent-fg: #ffffff;
+    --border: #d0d5dd;
+    --field-bg: #f8f9fb;
+    --disabled-bg: #c9ced6;
+    --disabled-fg: #5b616b;
+    --focus: #f6a100;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171c;
+      --fg: #e8eaee;
+      --muted: #a4abb6;
+      --accent: #5b9be6;
+      --accent-fg: #0b1220;
+      --border: #3a404b;
+      --field-bg: #1e2128;
+      --disabled-bg: #2c313b;
+      --disabled-fg: #8a919c;
+      --focus: #ffc247;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 12px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin: 0 0 28px;
+  }
+  .shot {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin: 0 auto 32px;
+  }
+  .field {
+    text-align: left;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--fg);
+    background: var(--field-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    resize: vertical;
+  }
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .helper {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 8px 0 20px;
+  }
+  .btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent-fg);
+    background: var(--accent);
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 24px;
+    cursor: pointer;
+  }
+  button.btn:disabled {
+    background: var(--disabled-bg);
+    color: var(--disabled-fg);
+    cursor: not-allowed;
+    border: 1px dashed var(--border);
+  }
+  .btn-large {
+    display: block;
+    width: 100%;
+    font-size: 1.1rem;
+    margin: 0 0 14px;
+    padding: 18px 24px;
+  }
+  .hidden { display: none; }
+  #downloads h2 {
+    font-size: 1.4rem;
+    margin: 0 0 20px;
+  }
+  .note {
+    color: var(--muted);
+    margin: 20px 0 12px;
+  }
+  .source a {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Offline Presentation Whiteboard</h1>
+  <p class="lead">A free, offline whiteboard for drawing diagrams live while you present.</p>
+
+  <img class="shot" src="dark.png" alt="Order-flow diagram in dark mode">
+
+  <form id="ask-form" class="field" autocomplete="off">
+    <label for="use">How will you be using this?</label>
+    <textarea id="use" name="use" rows="4" placeholder="For example: live architecture diagrams in client meetings"></textarea>
+    <p class="helper">Your answer stays in your browser. It is not sent or stored anywhere.</p>
+    <button id="show-btn" class="btn" type="button" disabled>Show download links</button>
+  </form>
+
+  <section id="downloads" class="hidden" aria-live="polite">
+    <h2>Download</h2>
+    <div id="download-links"></div>
+    <p class="note">Unzip, then double-click the start file. Needs Node.js (LTS) from nodejs.org.</p>
+    <p class="source">
+      <a href="https://github.com/gparampil/offline-presentation-whiteboard">Source and README</a>
+    </p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var MIN_LENGTH = 10;
+  var textarea = document.getElementById("use");
+  var button = document.getElementById("show-btn");
+  var form = document.getElementById("ask-form");
+  var downloads = document.getElementById("downloads");
+  var linkHost = document.getElementById("download-links");
+
+  var LINKS = [
+    {
+      label: "Download for Windows",
+      href: "https://github.com/gparampil/offline-presentation-whiteboard/releases/download/v0.1.0/Whiteboard-windows-v0.1.0.zip"
+    },
+    {
+      label: "Download for Mac",
+      href: "https://github.com/gparampil/offline-presentation-whiteboard/releases/download/v0.1.0/Whiteboard-mac-v0.1.0.zip"
+    }
+  ];
+
+  function updateButton() {
+    button.disabled = textarea.value.trim().length < MIN_LENGTH;
+  }
+
+  textarea.addEventListener("input", updateButton);
+  updateButton();
+
+  button.addEventListener("click", function () {
+    if (textarea.value.trim().length < MIN_LENGTH) {
+      return;
+    }
+    LINKS.forEach(function (item) {
+      var a = document.createElement("a");
+      a.className = "btn btn-large";
+      a.href = item.href;
+      a.textContent = item.label;
+      linkHost.appendChild(a);
+    });
+    form.classList.add("hidden");
+    downloads.classList.remove("hidden");
+    var first = linkHost.querySelector("a");
+    if (first) {
+      first.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
