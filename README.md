@@ -4,6 +4,8 @@ A free, offline whiteboard for drawing diagrams live while you present. Boxes, c
 
 It runs entirely on your own computer. There is no account, no subscription and no internet connection needed once it is set up.
 
+**Download:** get the latest Windows or Mac package from the [Releases page](https://github.com/gparampil/offline-presentation-whiteboard/releases/latest), unzip it and double-click the start file. You still need [Node.js](https://nodejs.org/) (LTS) installed.
+
 ## Screenshots
 
 An order-flow diagram in dark mode (the default), with shapes, labelled arrows of different styles, and a free-text note:
@@ -28,9 +30,9 @@ The same board in light mode, for bright rooms and printed slides:
 
 ## Requirements
 
-- Windows 10 or 11 (the desktop launcher is a PowerShell script).
+- Windows 10 or 11 (PowerShell launcher) or macOS (`launcher/launch.command`).
 - [Node.js](https://nodejs.org/) (LTS version) to build and serve the app.
-- Microsoft Edge or Google Chrome (used to open the app in its own window; any browser works as a fallback).
+- Microsoft Edge or Google Chrome (used to open the app in its own window; any browser works as a fallback). On a Mac, the first run of the downloaded start file may need right-click, then Open, because the file is unsigned.
 
 ## Setup
 
@@ -47,7 +49,19 @@ powershell -ExecutionPolicy Bypass -File launcher\launch.ps1
 
 This starts a small local server on port 4173 and opens the app in its own window. Create a desktop shortcut to `launcher\launch.ps1` if you want to start it with a double-click.
 
+On a Mac, run `bash launcher/launch.command` instead.
+
 For development with live reload, run `npm run dev` and open http://localhost:5173. Boards are stored per address, so boards made on one address don't appear on the other unless you use the same save folder in both.
+
+## Development checks
+
+```bash
+npm run typecheck   # TypeScript, no emit
+npm test            # unit tests (Vitest)
+npm run build       # typecheck and production build
+```
+
+GitHub Actions runs the same three checks on every push and pull request to `main`.
 
 ## Shortcuts
 
