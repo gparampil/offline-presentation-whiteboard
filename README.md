@@ -4,7 +4,7 @@ A free, offline whiteboard for drawing diagrams live while you present. Boxes, c
 
 It runs entirely on your own computer. There is no account, no subscription and no internet connection needed once it is set up.
 
-**Download:** get the latest Windows or Mac package from the [Releases page](https://github.com/gparampil/offline-presentation-whiteboard/releases/latest), unzip it and double-click the start file. You still need [Node.js](https://nodejs.org/) (LTS) installed.
+**Download:** get the latest Windows or Mac package from the [download page](https://gparampil.github.io/offline-presentation-whiteboard/), unzip it and double-click the start file. You still need [Node.js](https://nodejs.org/) (LTS) installed.
 
 ## Screenshots
 
